@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chasty Jewelry – Bijoux Connectés NFC</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --cream:#F9F5F0;--gold:#C9A96E;--gold-light:#E8D5B0;--gold-dark:#9A7540;
+  --charcoal:#1A1A1A;--text-mid:#4A4A4A;--text-light:#8A8A8A;
+  --white:#FFFFFF;--border:rgba(201,169,110,0.25);--nfc:#0EA5E9;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Raleway',sans-serif;background:var(--cream);color:var(--charcoal);font-weight:300;overflow-x:hidden;}
+
+/* PAGE SWITCHER */
+.page{display:none;}
+.page.active{display:block;}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--charcoal);color:var(--gold-light);text-align:center;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;padding:9px 20px;}
+
+/* ── NAV ── */
+nav{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:72px;}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{text-decoration:none;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--text-mid);transition:color .3s;cursor:pointer;}
+.nav-links a:hover{color:var(--gold);}
+.logo{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;letter-spacing:6px;color:var(--charcoal);text-transform:uppercase;text-decoration:none;cursor:pointer;}
+.logo span{color:var(--gold);}
+.nav-icons{display:flex;gap:20px;align-items:center;}
+.nav-icons a{color:var(--text-mid);font-size:18px;text-decoration:none;transition:color .3s;cursor:pointer;position:relative;}
+.nav-icons a:hover{color:var(--gold);}
+.nfc-badge-nav{background:var(--nfc);color:#fff;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:3px 8px;border-radius:3px;font-weight:500;}
+.cart-count{position:absolute;top:-6px;right:-8px;background:var(--gold);color:var(--charcoal);font-size:9px;font-weight:500;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;display:none;}
+.cart-count.visible{display:flex;}
+
+/* ── HERO ── */
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden;background:var(--charcoal);}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 65% 50%,rgba(14,165,233,0.08) 0%,transparent 50%),radial-gradient(ellipse at 30% 60%,rgba(201,169,110,0.1) 0%,transparent 50%),linear-gradient(135deg,#0f0f0f 0%,#1a1a1a 60%,#0d0d0d 100%);}
+.hero-visual{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:440px;height:440px;display:flex;align-items:center;justify-content:center;}
+.hero-ring-outer{position:absolute;inset:0;border:1px solid rgba(201,169,110,0.15);border-radius:50%;animation:spinSlow 30s linear infinite;}
+.hero-ring-mid{position:absolute;inset:50px;border:1px dashed rgba(14,165,233,0.2);border-radius:50%;animation:spinSlow 20s linear infinite reverse;}
+.hero-ring-inner{position:absolute;inset:100px;border:1px solid rgba(201,169,110,0.1);border-radius:50%;}
+.hero-phone{font-size:60px;animation:floatPhone 3.5s ease-in-out infinite;position:relative;z-index:2;}
+.hero-scan-wave{position:absolute;width:90px;height:90px;border:2px solid rgba(14,165,233,0.5);border-radius:50%;animation:scanWave 2s ease-out infinite;}
+.hero-scan-wave:nth-child(2){animation-delay:.6s;}
+.hero-scan-wave:nth-child(3){animation-delay:1.2s;}
+@keyframes floatPhone{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+@keyframes scanWave{0%{transform:scale(1);opacity:.8;}100%{transform:scale(2.5);opacity:0;}}
+@keyframes spinSlow{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.hero-content{position:relative;z-index:2;padding-left:9%;max-width:52%;}
+.hero-eyebrow{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--nfc);margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+.hero-eyebrow::before{content:'';display:block;width:30px;height:1px;background:var(--nfc);opacity:.7;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(46px,6.5vw,82px);font-weight:300;line-height:1.05;color:var(--white);margin-bottom:24px;letter-spacing:1px;}
+.hero h1 em{font-style:italic;color:var(--gold);}
+.hero-desc{font-size:13.5px;line-height:2;color:rgba(255,255,255,0.45);margin-bottom:16px;max-width:380px;}
+.hero-nfc-tags{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px;}
+.nfc-tag{background:rgba(14,165,233,0.1);border:1px solid rgba(14,165,233,0.3);color:rgba(14,165,233,0.9);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border-radius:2px;}
+.hero-btns{display:flex;gap:16px;align-items:center;}
+.btn-primary{background:var(--gold);color:var(--charcoal);border:none;padding:14px 36px;font-family:'Raleway',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;font-weight:500;cursor:pointer;transition:all .3s;display:inline-block;}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);}
+.btn-dark{background:transparent;color:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.2);padding:14px 28px;font-family:'Raleway',sans-serif;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all .3s;}
+.btn-dark:hover{border-color:var(--gold);color:var(--gold);}
+
+/* ── HOW IT WORKS ── */
+.how{padding:90px 48px;background:var(--white);}
+.section-header{text-align:center;margin-bottom:60px;}
+.section-eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.section-eyebrow.blue{color:var(--nfc);}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,4vw,50px);font-weight:300;line-height:1.15;color:var(--charcoal);letter-spacing:1px;}
+.section-title em{font-style:italic;color:var(--gold-dark);}
+.section-line{width:40px;height:1px;background:var(--gold);margin:18px auto 0;opacity:.6;}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.step-card{background:var(--cream);padding:48px 36px;text-align:center;position:relative;border:1px solid var(--border);transition:border-color .3s;}
+.step-card:hover{border-color:var(--gold);}
+.step-num{font-family:'Cormorant Garamond',serif;font-size:72px;font-weight:300;color:rgba(201,169,110,0.15);line-height:1;margin-bottom:8px;}
+.step-icon{font-size:36px;margin-bottom:18px;display:block;}
+.step-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--charcoal);margin-bottom:14px;}
+.step-text{font-size:13px;color:var(--text-light);line-height:1.9;}
+.step-connector{position:absolute;top:50%;right:-20px;transform:translateY(-50%);font-size:20px;color:var(--gold);opacity:.4;z-index:2;}
+
+/* ── PRODUITS ── */
+.products{padding:90px 48px;background:var(--cream);}
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.product-card{background:var(--white);border:1px solid var(--border);cursor:pointer;transition:transform .3s,box-shadow .3s;position:relative;}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,0.07);}
+.product-img{aspect-ratio:1;overflow:hidden;position:relative;background:#f0ece6;}
+.product-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.product-card:hover .product-img img{transform:scale(1.05);}
+.product-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:64px;background:linear-gradient(145deg,#f5ede0,#ede4d6);}
+.nfc-chip{position:absolute;bottom:14px;right:14px;background:var(--nfc);color:#fff;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 10px;border-radius:2px;display:flex;align-items:center;gap:5px;}
+.nfc-chip::before{content:'📡';font-size:11px;}
+.product-badge{position:absolute;top:14px;left:14px;background:var(--charcoal);color:var(--gold-light);font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:5px 10px;}
+.product-wish{position:absolute;top:12px;right:12px;width:34px;height:34px;border:1px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:center;color:var(--text-light);font-size:15px;cursor:pointer;transition:all .3s;border-radius:50%;}
+.product-wish:hover{color:#C0392B;border-color:#C0392B;}
+.product-info{padding:18px 20px 22px;border-top:1px solid var(--border);}
+.product-cat{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--nfc);margin-bottom:6px;}
+.product-name{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:400;color:var(--charcoal);margin-bottom:6px;line-height:1.3;}
+.product-nfc-label{font-size:10px;color:var(--text-light);margin-bottom:14px;letter-spacing:.3px;}
+.product-footer{display:flex;align-items:center;justify-content:space-between;}
+.product-price{font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--gold-dark);letter-spacing:.5px;}
+.btn-cart{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--charcoal);border:1px solid var(--charcoal);padding:8px 14px;background:transparent;cursor:pointer;transition:all .3s;font-family:'Raleway',sans-serif;font-weight:400;}
+.btn-cart:hover{background:var(--charcoal);color:var(--gold-light);}
+
+/* ── NFC FEATURES ── */
+.nfc-features{padding:90px 48px;background:var(--charcoal);}
+.features-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;}
+.feature-block{padding:56px 48px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);transition:background .3s;}
+.feature-block:hover{background:rgba(255,255,255,0.05);}
+.feature-icon{font-size:32px;margin-bottom:20px;display:block;}
+.feature-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:var(--white);margin-bottom:14px;letter-spacing:.5px;}
+.feature-text{font-size:13px;color:rgba(255,255,255,0.4);line-height:1.9;}
+.feature-tag{display:inline-block;background:rgba(14,165,233,0.12);border:1px solid rgba(14,165,233,0.25);color:rgba(14,165,233,0.8);font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;margin-top:16px;}
+
+/* ── ESPACE PERSO SECTION ── */
+.espace-section{padding:90px 48px;background:var(--white);}
+.espace-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.espace-text .section-eyebrow{text-align:left;margin-bottom:12px;}
+.espace-text h2{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,4vw,52px);font-weight:300;line-height:1.1;color:var(--charcoal);margin-bottom:20px;letter-spacing:1px;}
+.espace-text h2 em{font-style:italic;color:var(--gold-dark);}
+.espace-text p{font-size:13.5px;color:var(--text-mid);line-height:1.9;margin-bottom:28px;}
+.espace-list{list-style:none;margin-bottom:36px;}
+.espace-list li{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--text-mid);}
+.espace-list li:last-child{border-bottom:none;}
+.espace-list li span.ei{font-size:18px;flex-shrink:0;margin-top:1px;}
+.espace-mockup{background:var(--cream);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.06);}
+.mockup-header{background:var(--charcoal);padding:16px 20px;display:flex;align-items:center;gap:8px;}
+.mockup-dots{display:flex;gap:6px;}
+.mockup-dots span{width:10px;height:10px;border-radius:50%;}
+.mockup-dots span:nth-child(1){background:#FF5F57;}
+.mockup-dots span:nth-child(2){background:#FEBC2E;}
+.mockup-dots span:nth-child(3){background:#28C840;}
+.mockup-url{flex:1;background:rgba(255,255,255,0.08);border-radius:4px;padding:5px 12px;font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:.5px;margin-left:8px;}
+.mockup-body{padding:24px;}
+.mockup-title{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400;color:var(--charcoal);margin-bottom:16px;}
+.mockup-media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;}
+.mockup-media-item{aspect-ratio:1;background:linear-gradient(145deg,#e8ddd0,#d5c8b8);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:22px;position:relative;}
+.mockup-storage{background:rgba(14,165,233,0.06);border:1px solid rgba(14,165,233,0.15);border-radius:6px;padding:12px 14px;margin-bottom:14px;}
+.mockup-storage-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--nfc);margin-bottom:6px;}
+.mockup-storage-bar{height:4px;background:rgba(14,165,233,0.12);border-radius:2px;overflow:hidden;}
+.mockup-storage-fill{height:100%;width:35%;background:var(--nfc);border-radius:2px;}
+.mockup-storage-text{font-size:10px;color:var(--text-light);margin-top:5px;}
+.mockup-btn{background:var(--charcoal);color:var(--gold-light);font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:10px;text-align:center;border-radius:4px;cursor:pointer;}
+
+/* ── TEMOIGNAGES ── */
+.temoignages{padding:90px 48px;background:var(--cream);}
+.temoignages-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.temoignage-card{background:var(--white);border:1px solid var(--border);padding:32px 28px;}
+.stars{color:var(--gold);font-size:14px;letter-spacing:2px;margin-bottom:16px;}
+.temoignage-text{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:300;font-style:italic;color:var(--charcoal);line-height:1.7;margin-bottom:20px;}
+.temoignage-author{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text-light);}
+
+/* ── CATEGORIES ── */
+.categories{padding:90px 48px;background:var(--white);}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;}
+.cat-card{position:relative;aspect-ratio:2/3;overflow:hidden;cursor:pointer;background:var(--charcoal);}
+.cat-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:68px;transition:transform .6s ease,opacity .4s;opacity:.4;}
+.cat-card:nth-child(1) .cat-bg{background:linear-gradient(145deg,#1a1310,#2d2018);}
+.cat-card:nth-child(2) .cat-bg{background:linear-gradient(145deg,#101318,#18202e);}
+.cat-card:nth-child(3) .cat-bg{background:linear-gradient(145deg,#13101a,#1e1528);}
+.cat-card:nth-child(4) .cat-bg{background:linear-gradient(145deg,#0f1510,#182018);}
+.cat-card:hover .cat-bg{transform:scale(1.08);opacity:.55;}
+.cat-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.8) 0%,transparent 55%);}
+.cat-info{position:absolute;bottom:0;left:0;right:0;padding:24px 20px;}
+.cat-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;color:var(--white);letter-spacing:1px;margin-bottom:4px;}
+.cat-count{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold-light);opacity:.7;}
+.cat-nfc-dot{position:absolute;top:16px;right:16px;width:8px;height:8px;background:var(--nfc);border-radius:50%;box-shadow:0 0 8px rgba(14,165,233,.5);}
+
+/* ── NEWSLETTER ── */
+.newsletter{background:linear-gradient(135deg,#f5ede0,#faf6f0);padding:80px 48px;text-align:center;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.newsletter h3{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:var(--charcoal);margin-bottom:10px;letter-spacing:1px;}
+.newsletter p{font-size:13px;color:var(--text-light);margin-bottom:28px;}
+.newsletter-form{display:flex;max-width:420px;margin:0 auto;}
+.newsletter-form input{flex:1;padding:13px 18px;border:1px solid var(--border);border-right:none;font-family:'Raleway',sans-serif;font-size:12px;background:var(--white);color:var(--charcoal);outline:none;}
+.newsletter-form button{background:var(--charcoal);color:var(--gold-light);border:1px solid var(--charcoal);padding:13px 24px;font-family:'Raleway',sans-serif;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;transition:all .3s;}
+.newsletter-form button:hover{background:var(--gold-dark);border-color:var(--gold-dark);}
+
+/* ── FOOTER ── */
+footer{background:var(--charcoal);color:rgba(255,255,255,0.4);padding:64px 48px 32px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;margin-bottom:48px;}
+.footer-brand .logo{display:inline-block;margin-bottom:16px;color:var(--white);}
+.footer-brand p{font-size:12.5px;line-height:1.8;color:rgba(255,255,255,.32);max-width:210px;}
+.footer-col h4{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:18px;font-weight:400;}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:9px;}
+.footer-col ul li a{color:rgba(255,255,255,.38);text-decoration:none;font-size:12.5px;transition:color .3s;letter-spacing:.4px;cursor:pointer;}
+.footer-col ul li a:hover{color:var(--gold-light);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:rgba(255,255,255,.2);letter-spacing:1px;flex-wrap:wrap;gap:12px;}
+
+/* ── AUTH PAGE ── */
+.auth-page{background:var(--cream);min-height:100vh;display:flex;flex-direction:column;}
+.auth-container{flex:1;display:flex;align-items:center;justify-content:center;padding:60px 24px;}
+.auth-box{background:var(--white);border:1px solid var(--border);width:100%;max-width:460px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.06);}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border);}
+.auth-tab{padding:18px;text-align:center;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;color:var(--text-light);transition:all .3s;background:var(--cream);}
+.auth-tab.active{background:var(--white);color:var(--charcoal);border-bottom:2px solid var(--gold);}
+.auth-body{padding:36px 40px 40px;}
+.auth-logo{text-align:center;margin-bottom:28px;}
+.auth-logo .logo{font-size:22px;}
+.auth-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:var(--charcoal);margin-bottom:6px;}
+.auth-sub{font-size:12px;color:var(--text-light);margin-bottom:28px;}
+.auth-field{margin-bottom:16px;}
+.auth-field label{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-light);margin-bottom:7px;}
+.auth-field input{width:100%;padding:12px 16px;border:1px solid var(--border);font-family:'Raleway',sans-serif;font-size:13px;background:var(--cream);color:var(--charcoal);outline:none;transition:border-color .3s;}
+.auth-field input:focus{border-color:var(--gold);}
+.auth-btn{width:100%;padding:15px;background:var(--charcoal);color:var(--gold-light);border:none;font-family:'Raleway',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:all .3s;margin-top:8px;}
+.auth-btn:hover{background:var(--gold-dark);}
+.auth-separator{display:flex;align-items:center;gap:14px;margin:20px 0;color:var(--text-light);font-size:11px;}
+.auth-separator::before,.auth-separator::after{content:'';flex:1;height:1px;background:var(--border);}
+.auth-social{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.auth-social-btn{padding:11px;border:1px solid var(--border);background:var(--cream);font-family:'Raleway',sans-serif;font-size:11px;color:var(--text-mid);cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.auth-social-btn:hover{border-color:var(--gold);color:var(--charcoal);}
+.auth-link{font-size:11px;color:var(--text-light);text-align:center;margin-top:18px;}
+.auth-link a{color:var(--gold-dark);text-decoration:none;cursor:pointer;}
+.auth-link a:hover{text-decoration:underline;}
+.auth-error{background:rgba(192,57,43,0.06);border:1px solid rgba(192,57,43,0.2);color:#c0392b;font-size:12px;padding:10px 14px;border-radius:3px;margin-bottom:14px;display:none;}
+.auth-success{background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.2);color:rgb(21,128,61);font-size:12px;padding:10px 14px;border-radius:3px;margin-bottom:14px;display:none;}
+.auth-panel{display:none;}
+.auth-panel.active{display:block;}
+.password-strength{height:3px;border-radius:2px;margin-top:6px;transition:all .3s;background:var(--border);}
+.strength-weak{background:#e74c3c;width:33%;}
+.strength-medium{background:#f39c12;width:66%;}
+.strength-strong{background:#27ae60;width:100%;}
+
+/* ── ESPACE PERSO PAGE ── */
+.espace-page{background:var(--cream);min-height:100vh;padding:60px 48px;}
+.espace-page-header{text-align:center;margin-bottom:50px;}
+.espace-page-header h1{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:300;color:var(--charcoal);letter-spacing:2px;margin-bottom:10px;}
+.espace-page-header p{font-size:13px;color:var(--text-light);}
+.espace-dashboard{display:grid;grid-template-columns:260px 1fr;gap:32px;}
+.sidebar{background:var(--white);border:1px solid var(--border);padding:28px;height:fit-content;}
+.sidebar-avatar{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 14px;}
+.sidebar-name{font-family:'Cormorant Garamond',serif;font-size:20px;text-align:center;color:var(--charcoal);margin-bottom:4px;}
+.sidebar-email{font-size:11px;color:var(--text-light);text-align:center;margin-bottom:24px;letter-spacing:.5px;}
+.sidebar-menu{list-style:none;}
+.sidebar-menu li a{display:flex;align-items:center;gap:10px;padding:11px 14px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-mid);text-decoration:none;border-radius:4px;transition:all .3s;cursor:pointer;}
+.sidebar-menu li a:hover,.sidebar-menu li a.active{background:var(--cream);color:var(--gold-dark);}
+.sidebar-menu li a span.mi{font-size:16px;}
+.sidebar-logout{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);}
+.sidebar-logout a{display:flex;align-items:center;gap:10px;padding:11px 14px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-light);cursor:pointer;transition:color .3s;}
+.sidebar-logout a:hover{color:#c0392b;}
+.dashboard-main{display:flex;flex-direction:column;gap:24px;}
+.dash-card{background:var(--white);border:1px solid var(--border);padding:28px 32px;}
+.dash-card-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--charcoal);margin-bottom:4px;}
+.dash-card-sub{font-size:11px;color:var(--text-light);letter-spacing:.5px;margin-bottom:24px;}
+.bijoux-grid-dash{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.bijou-item{border:1px solid var(--border);border-radius:6px;overflow:hidden;cursor:pointer;transition:box-shadow .3s;}
+.bijou-item:hover{box-shadow:0 8px 24px rgba(0,0,0,.07);}
+.bijou-item-img{height:90px;background:linear-gradient(145deg,#f0e8dc,#e0d4c0);display:flex;align-items:center;justify-content:center;font-size:36px;position:relative;}
+.bijou-item-nfc{position:absolute;bottom:6px;right:6px;background:var(--nfc);color:#fff;font-size:8px;padding:2px 6px;border-radius:2px;letter-spacing:1px;}
+.bijou-item-info{padding:10px 12px;}
+.bijou-item-name{font-size:12px;color:var(--charcoal);margin-bottom:4px;font-weight:400;}
+.bijou-item-status{font-size:10px;color:var(--text-light);}
+.bijou-item-btn{width:100%;padding:8px;background:var(--charcoal);color:var(--gold-light);font-size:9px;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;font-family:'Raleway',sans-serif;transition:background .3s;margin-top:8px;}
+.bijou-item-btn:hover{background:var(--gold-dark);}
+.storage-bar-full{height:6px;background:var(--cream);border-radius:3px;overflow:hidden;margin:10px 0 5px;}
+.storage-bar-fill{height:100%;width:22%;background:linear-gradient(90deg,var(--nfc),rgba(14,165,233,.5));border-radius:3px;}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;}
+.stat-box{background:var(--cream);padding:18px;border-radius:6px;text-align:center;}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--charcoal);}
+.stat-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-light);margin-top:4px;}
+.commande-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border);font-size:12.5px;}
+.commande-row:last-child{border-bottom:none;}
+.commande-status{padding:3px 10px;border-radius:2px;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;}
+.status-livre{background:rgba(34,197,94,.1);color:rgb(21,128,61);}
+.status-transit{background:rgba(14,165,233,.1);color:rgb(3,105,161);}
+
+/* ── PANIER SIDEBAR ── */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:400;opacity:0;pointer-events:none;transition:opacity .3s;}
+.cart-overlay.visible{opacity:1;pointer-events:all;}
+.cart-drawer{position:fixed;top:0;right:0;bottom:0;width:400px;background:var(--white);z-index:401;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,0.12);}
+.cart-drawer.open{transform:translateX(0);}
+.cart-drawer-header{padding:24px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.cart-drawer-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--charcoal);}
+.cart-close{font-size:22px;cursor:pointer;color:var(--text-light);transition:color .3s;background:none;border:none;padding:0;}
+.cart-close:hover{color:var(--charcoal);}
+.cart-items{flex:1;overflow-y:auto;padding:20px 28px;}
+.cart-empty{text-align:center;padding:60px 0;color:var(--text-light);}
+.cart-empty-icon{font-size:48px;margin-bottom:16px;opacity:.4;}
+.cart-empty p{font-size:13px;}
+.cart-item{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--border);}
+.cart-item:last-child{border-bottom:none;}
+.cart-item-img{width:64px;height:64px;background:linear-gradient(145deg,#f5ede0,#ede4d6);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;}
+.cart-item-info{flex:1;}
+.cart-item-name{font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--charcoal);margin-bottom:4px;}
+.cart-item-price{font-size:13px;color:var(--gold-dark);font-family:'Cormorant Garamond',serif;}
+.cart-item-qty{display:flex;align-items:center;gap:10px;margin-top:8px;}
+.qty-btn{width:24px;height:24px;border:1px solid var(--border);background:none;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .3s;}
+.qty-btn:hover{border-color:var(--gold);color:var(--gold);}
+.qty-num{font-size:13px;color:var(--charcoal);min-width:20px;text-align:center;}
+.cart-remove{background:none;border:none;color:var(--text-light);cursor:pointer;font-size:16px;transition:color .3s;padding:4px;}
+.cart-remove:hover{color:#c0392b;}
+.cart-footer{padding:20px 28px;border-top:1px solid var(--border);}
+.cart-total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.cart-total-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text-light);}
+.cart-total-price{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--charcoal);}
+.cart-checkout-btn{width:100%;padding:16px;background:var(--charcoal);color:var(--gold-light);border:none;font-family:'Raleway',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:background .3s;}
+.cart-checkout-btn:hover{background:var(--gold-dark);}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:32px;right:32px;background:var(--charcoal);color:var(--gold-light);padding:14px 22px;font-size:12px;letter-spacing:1.5px;border-radius:3px;z-index:500;opacity:0;transform:translateY(10px);transition:all .3s;pointer-events:none;}
+.toast.show{opacity:1;transform:translateY(0);}
+
+/* ── ANIMATIONS ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* ── FORMULAIRE SOUVENIR ── */
+.stype-sel{display:inline-block;background:var(--cream);border:1px solid var(--border);padding:7px 14px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-mid);cursor:pointer;transition:all .25s;border-radius:2px;user-select:none;}
+input[type=radio]:checked + .stype-sel{background:var(--charcoal);color:var(--gold-light);border-color:var(--charcoal);}
+.stype-sel:hover{border-color:var(--gold);color:var(--gold-dark);}
+#drop-zone:hover{border-color:var(--gold)!important;}
+#btn-envoyer:hover{background:var(--gold-dark)!important;}
+#btn-envoyer:disabled{opacity:.5;cursor:not-allowed;}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:8px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.progress-bar-wrap{height:5px;background:rgba(14,165,233,.12);border-radius:3px;margin-top:12px;overflow:hidden;display:none;}
+.progress-bar-fill{height:100%;width:0%;background:var(--nfc);border-radius:3px;transition:width .3s;}
+.wetransfer-box{background:rgba(14,165,233,0.06);border:1px solid rgba(14,165,233,0.25);border-radius:8px;padding:20px 24px;margin-bottom:18px;display:none;}
+.wetransfer-box p{font-size:13px;color:var(--text-mid);line-height:1.8;margin-bottom:12px;}
+.wetransfer-box a{display:inline-block;background:var(--nfc);color:#fff;padding:10px 22px;font-size:10px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:4px;font-family:'Raleway',sans-serif;transition:opacity .3s;}
+.wetransfer-box a:hover{opacity:.85;}
+
+/* ── WHATSAPP FLOAT ── */
+.wa-float{
+  position:fixed;bottom:28px;left:28px;z-index:600;
+  width:56px;height:56px;border-radius:50%;
+  background:#25D366;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(37,211,102,0.45);
+  text-decoration:none;transition:transform .3s,box-shadow .3s;
+  animation:waPulse 2.5s ease-in-out infinite;
+}
+.wa-float:hover{transform:scale(1.1);box-shadow:0 6px 28px rgba(37,211,102,0.6);animation:none;}
+.wa-float svg{width:30px;height:30px;fill:#fff;}
+.wa-tooltip{
+  position:absolute;left:66px;bottom:50%;transform:translateY(50%);
+  background:var(--charcoal);color:var(--gold-light);
+  font-size:11px;letter-spacing:1.5px;white-space:nowrap;
+  padding:7px 14px;border-radius:3px;pointer-events:none;
+  opacity:0;transition:opacity .25s;
+}
+.wa-float:hover .wa-tooltip{opacity:1;}
+@keyframes waPulse{
+  0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.45);}
+  50%{box-shadow:0 4px 28px rgba(37,211,102,0.75),0 0 0 8px rgba(37,211,102,0.1);}
+}
+
+/* ── MOBILE NAV ── */
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none;}
+.nav-hamburger span{display:block;width:22px;height:2px;background:var(--charcoal);transition:all .3s;}
+.nav-hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.nav-hamburger.open span:nth-child(2){opacity:0;}
+.nav-hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.nav-mobile-menu{display:none;position:fixed;top:72px;left:0;right:0;background:var(--white);border-bottom:1px solid var(--border);z-index:199;padding:16px 24px 24px;box-shadow:0 8px 32px rgba(0,0,0,0.08);}
+.nav-mobile-menu.open{display:block;}
+.nav-mobile-menu ul{list-style:none;display:flex;flex-direction:column;gap:0;}
+.nav-mobile-menu ul li a{display:block;padding:14px 0;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--text-mid);border-bottom:1px solid var(--border);cursor:pointer;transition:color .2s;}
+.nav-mobile-menu ul li:last-child a{border-bottom:none;}
+.nav-mobile-menu ul li a:hover{color:var(--gold);}
+
+/* ── GOOGLE/FB REAL BUTTONS ── */
+.auth-social-btn.google{border-color:#EA4335;color:#EA4335;}
+.auth-social-btn.google:hover{background:#EA4335;color:#fff;border-color:#EA4335;}
+.auth-social-btn.facebook{border-color:#1877F2;color:#1877F2;}
+.auth-social-btn.facebook:hover{background:#1877F2;color:#fff;border-color:#1877F2;}
+
+/* ── RESPONSIVE DESKTOP ── */
+@media(max-width:900px){
+  /* NAV */
+  nav{padding:0 20px;}
+  .nav-links{display:none;}
+  .nav-hamburger{display:flex;}
+  .nfc-badge-nav{display:none;}
+
+  /* HERO */
+  .hero{min-height:80vh;padding:40px 0;}
+  .hero-visual{display:none;}
+  .hero-content{max-width:96%;padding-left:5%;padding-right:5%;}
+  .hero h1{font-size:clamp(34px,8vw,56px);}
+  .hero-desc{font-size:13px;max-width:100%;}
+  .hero-btns{flex-direction:column;align-items:flex-start;gap:12px;}
+  .btn-primary,.btn-dark{width:100%;text-align:center;padding:14px 20px;}
+
+  /* SECTIONS */
+  .how,.products,.nfc-features,.espace-section,.temoignages,.categories,.newsletter{padding:56px 20px;}
+  .steps-grid,.features-grid,.products-grid,.temoignages-grid{grid-template-columns:1fr;}
+  .cat-grid{grid-template-columns:1fr 1fr;}
+  .step-connector{display:none;}
+
+  /* ESPACE LAYOUT */
+  .espace-layout{grid-template-columns:1fr;gap:36px;}
+  .espace-mockup{display:none;}
+
+  /* FOOTER */
+  footer{padding:48px 20px 28px;}
+  .footer-grid{grid-template-columns:1fr;gap:32px;}
+
+  /* DASHBOARD */
+  .espace-page{padding:32px 16px;}
+  .espace-dashboard{grid-template-columns:1fr;}
+  .sidebar{padding:20px;}
+  .sidebar-menu{display:grid;grid-template-columns:1fr 1fr;gap:4px;}
+  .stat-row{grid-template-columns:1fr 1fr 1fr;}
+  .bijoux-grid-dash{grid-template-columns:1fr 1fr;}
+  .dash-card{padding:20px 16px;}
+
+  /* CART */
+  .cart-drawer{width:100%;max-width:100%;}
+
+  /* AUTH */
+  .auth-box{border-radius:0;border-left:none;border-right:none;}
+  .auth-body{padding:28px 24px 32px;}
+
+  /* TOAST + WA */
+  .toast{bottom:90px;right:16px;left:16px;text-align:center;}
+  .wa-float{bottom:20px;left:16px;width:50px;height:50px;}
+  .wa-float svg{width:26px;height:26px;}
+  .wa-tooltip{display:none;}
+
+  /* NEWSLETTER */
+  .newsletter-form{flex-direction:column;}
+  .newsletter-form input{border-right:1px solid var(--border);border-bottom:none;}
+  .newsletter-form button{padding:13px;}
+
+  /* PRODUCT GRID */
+  .products-grid{grid-template-columns:1fr 1fr;gap:14px;}
+}
+
+@media(max-width:480px){
+  .products-grid{grid-template-columns:1fr;}
+  .cat-grid{grid-template-columns:1fr 1fr;}
+  .bijoux-grid-dash{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:1fr;}
+  .auth-social{grid-template-columns:1fr;}
+  nav{height:60px;}
+  .nav-mobile-menu{top:60px;}
+  .hero-nfc-tags{gap:6px;}
+  .nfc-tag{font-size:9px;padding:4px 8px;}
+}
+</style>
+
+
+
+</head>
+<body>
+
+<!-- ══════════════ TOAST ══════════════ -->
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════ WHATSAPP FLOAT ══════════════ -->
+<a class="wa-float" href="https://wa.me/212661060784?text=Bonjour%20Chasty%20Jewelry%20!%20Je%20voudrais%20avoir%20plus%20d%27informations%20sur%20vos%20bijoux%20connect%C3%A9s%20NFC." target="_blank" rel="noopener" title="Nous contacter sur WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+  <span class="wa-tooltip">Contactez-nous</span>
+</a>
+
+<!-- ══════════════ PANIER DRAWER ══════════════ -->
+<div class="cart-overlay" id="cart-overlay" onclick="fermerPanier()"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-drawer-header">
+    <span class="cart-drawer-title">Mon Panier</span>
+    <button class="cart-close" onclick="fermerPanier()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items-list">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🛍</div>
+      <p>Votre panier est vide</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none;">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-price" id="cart-total">0 MAD</span>
+    </div>
+    <button class="cart-checkout-btn" onclick="commander()">Passer commande →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ PAGE ACCUEIL ══════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+<div class="topbar">📡 Bijoux connectés NFC · Livraison offerte dès 500 MAD · Paiement sécurisé</div>
+
+<nav>
+  <button class="nav-hamburger" id="hamburger-home" onclick="toggleMobileMenu('mobile-menu-home','hamburger-home')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a onclick="navScroll('#collections')">Collections</a></li>
+    <li><a onclick="navScroll('#comment-ca-marche')">Comment ça marche</a></li>
+    <li><a onclick="navScroll('#nfc-features')">Technologie NFC</a></li>
+    <li><a onclick="navScroll('#temoignages')">Avis clients</a></li>
+  </ul>
+  <span class="logo" onclick="showPage('page-home')">Chasty <span>Jewelry</span></span>
+  <div class="nav-icons">
+    <span class="nfc-badge-nav">NFC</span>
+    <a onclick="accederEspace()" title="Mon espace" id="nav-user-icon">👤</a>
+    <a title="Favoris" id="nav-wish">♡</a>
+    <a title="Panier" onclick="ouvrirPanier()">🛍<span class="cart-count" id="cart-count">0</span></a>
+  </div>
+</nav>
+<div class="nav-mobile-menu" id="mobile-menu-home">
+  <ul>
+    <li><a onclick="navScroll('#collections');closeMobileMenus()">Collections</a></li>
+    <li><a onclick="navScroll('#comment-ca-marche');closeMobileMenus()">Comment ça marche</a></li>
+    <li><a onclick="navScroll('#nfc-features');closeMobileMenus()">Technologie NFC</a></li>
+    <li><a onclick="navScroll('#temoignages');closeMobileMenus()">Avis clients</a></li>
+    <li><a onclick="accederEspace();closeMobileMenus()">👤 Mon espace</a></li>
+    <li><a onclick="ouvrirPanier();closeMobileMenus()">🛍 Panier</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-visual">
+    <div class="hero-ring-outer"></div>
+    <div class="hero-ring-mid"></div>
+    <div class="hero-ring-inner"></div>
+    <div class="hero-scan-wave"></div>
+    <div class="hero-scan-wave"></div>
+    <div class="hero-scan-wave"></div>
+    <div class="hero-phone">📱</div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Technologie NFC intégrée</div>
+    <h1>Le bijou qui<br>garde vos <em>souvenirs</em><br>vivants</h1>
+    <p class="hero-desc">Un simple scan de votre smartphone suffit. Photos, vidéos, messages vocaux — encapsulés dans un bijou d'exception. Sans application, sans batterie.</p>
+    <div class="hero-nfc-tags">
+      <span class="nfc-tag">Sans application</span>
+      <span class="nfc-tag">Souvenir modifiable</span>
+      <span class="nfc-tag">60 Mo de stockage</span>
+      <span class="nfc-tag">Puce NFC invisible</span>
+    </div>
+    <div class="hero-btns">
+      <a class="btn-primary" onclick="navScroll('#collections')">Découvrir les bijoux</a>
+      <a class="btn-dark" onclick="navScroll('#comment-ca-marche')">Comment ça marche</a>
+    </div>
+  </div>
+</section>
+
+<!-- COMMENT ÇA MARCHE -->
+<section class="how" id="comment-ca-marche">
+  <div class="section-header reveal">
+    <p class="section-eyebrow blue">Technologie NFC</p>
+    <h2 class="section-title">Comment ça <em>fonctionne</em> ?</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="steps-grid reveal">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <span class="step-icon">💍</span>
+      <h3 class="step-title">Choisissez votre bijou</h3>
+      <p class="step-text">Bracelet, collier, bague ou charm — chaque modèle intègre une puce NFC discrètement encapsulée sous résine protectrice, invisible à l'œil nu.</p>
+      <span class="step-connector">→</span>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <span class="step-icon">🖼</span>
+      <h3 class="step-title">Ajoutez votre souvenir</h3>
+      <p class="step-text">Depuis votre espace personnel sécurisé, uploadez une photo, une vidéo ou un message vocal. Votre souvenir est chiffré SSL et associé à votre bijou.</p>
+      <span class="step-connector">→</span>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <span class="step-icon">📡</span>
+      <h3 class="step-title">Scannez & revivez</h3>
+      <p class="step-text">Approchez votre smartphone du bijou. Le souvenir s'ouvre instantanément dans le navigateur — aucune application à télécharger, aucune batterie nécessaire.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTIONS / CATÉGORIES -->
+<section class="categories" id="collections">
+  <div class="section-header reveal">
+    <p class="section-eyebrow">Nos collections</p>
+    <h2 class="section-title">Bijoux connectés <em>NFC</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="cat-grid reveal">
+    <div class="cat-card" onclick="navScroll('#nouveautes')">
+      <div class="cat-bg">💍</div>
+      <div class="cat-overlay"></div>
+      <div class="cat-nfc-dot"></div>
+      <div class="cat-info"><p class="cat-name">Bagues</p><p class="cat-count">12 modèles connectés</p></div>
+    </div>
+    <div class="cat-card" onclick="navScroll('#nouveautes')">
+      <div class="cat-bg">📿</div>
+      <div class="cat-overlay"></div>
+      <div class="cat-nfc-dot"></div>
+      <div class="cat-info"><p class="cat-name">Colliers</p><p class="cat-count">9 modèles connectés</p></div>
+    </div>
+    <div class="cat-card" onclick="navScroll('#nouveautes')">
+      <div class="cat-bg">🪬</div>
+      <div class="cat-overlay"></div>
+      <div class="cat-nfc-dot"></div>
+      <div class="cat-info"><p class="cat-name">Bracelets</p><p class="cat-count">18 modèles connectés</p></div>
+    </div>
+    <div class="cat-card" onclick="navScroll('#nouveautes')">
+      <div class="cat-bg">⭐</div>
+      <div class="cat-overlay"></div>
+      <div class="cat-nfc-dot"></div>
+      <div class="cat-info"><p class="cat-name">Charms</p><p class="cat-count">7 modèles connectés</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUITS -->
+<section class="products" id="nouveautes">
+  <div class="section-header reveal">
+    <p class="section-eyebrow">Nos créations</p>
+    <h2 class="section-title">Pièces <em>connectées</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card reveal" data-name="Bracelet Éternité — Or & Perles" data-price="790" data-icon="🪬">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=500&q=80" alt="Bracelet doré NFC" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="product-img-placeholder" style="display:none">🪬</div>
+        <div class="nfc-chip">NFC</div>
+        <div class="product-badge">Bestseller</div>
+        <div class="product-wish">♡</div>
+      </div>
+      <div class="product-info">
+        <p class="product-cat">Bracelets · Acier inoxydable doré</p>
+        <p class="product-name">Bracelet Éternité — Or & Perles</p>
+        <p class="product-nfc-label">📡 Stocke photos · vidéos · messages vocaux</p>
+        <div class="product-footer">
+          <span class="product-price">790 MAD</span>
+          <button class="btn-cart">Ajouter</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-name="Collier Lune — Pendentif NFC" data-price="950" data-icon="📿">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=500&q=80" alt="Collier connecté NFC" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="product-img-placeholder" style="display:none">📿</div>
+        <div class="nfc-chip">NFC</div>
+        <div class="product-wish">♡</div>
+      </div>
+      <div class="product-info">
+        <p class="product-cat">Colliers · Plaqué or 18 carats</p>
+        <p class="product-name">Collier Lune — Pendentif NFC</p>
+        <p class="product-nfc-label">📡 Stocke photos · vidéos · messages vocaux</p>
+        <div class="product-footer">
+          <span class="product-price">950 MAD</span>
+          <button class="btn-cart">Ajouter</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-name="Bague BOHO — Pierre résine NFC" data-price="690" data-icon="💍">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500&q=80" alt="Bague connectée NFC" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="product-img-placeholder" style="display:none">💍</div>
+        <div class="nfc-chip">NFC</div>
+        <div class="product-badge">Nouveau</div>
+        <div class="product-wish">♡</div>
+      </div>
+      <div class="product-info">
+        <p class="product-cat">Bagues · Acier inoxydable</p>
+        <p class="product-name">Bague BOHO — Pierre résine NFC</p>
+        <p class="product-nfc-label">📡 Stocke photos · vidéos · messages vocaux</p>
+        <div class="product-footer">
+          <span class="product-price">690 MAD</span>
+          <button class="btn-cart">Ajouter</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-name="Duo Together — Bracelets Couple NFC" data-price="1390" data-icon="🪬">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1573408301185-9519f94bf98c?w=500&q=80" alt="Bracelet couple NFC" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="product-img-placeholder" style="display:none">🪬</div>
+        <div class="nfc-chip">NFC</div>
+        <div class="product-wish">♡</div>
+      </div>
+      <div class="product-info">
+        <p class="product-cat">Bracelets · Collection Couple</p>
+        <p class="product-name">Duo Together — Bracelets Couple NFC</p>
+        <p class="product-nfc-label">📡 Chaque bracelet stocke un souvenir unique</p>
+        <div class="product-footer">
+          <span class="product-price">1 390 MAD</span>
+          <button class="btn-cart">Ajouter</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-name="Woodlove — Bracelet Bois & NFC" data-price="850" data-icon="🌿">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1589739900243-4b52cd9b104e?w=500&q=80" alt="Bracelet bois connecté NFC" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="product-img-placeholder" style="display:none">🌿</div>
+        <div class="nfc-chip">NFC</div>
+        <div class="product-badge">Édition limitée</div>
+        <div class="product-wish">♡</div>
+      </div>
+      <div class="product-info">
+        <p class="product-cat">Bracelets · Bois de cerisier gravé</p>
+        <p class="product-name">Woodlove — Bracelet Bois & NFC</p>
+        <p class="product-nfc-label">📡 Gravure laser + souvenir numérique</p>
+        <div class="product-footer">
+          <span class="product-price">850 MAD</span>
+          <button class="btn-cart">Ajouter</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-name="Ébène Doré — Bracelet Multi-rangs NFC" data-price="1090" data-icon="✨">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=500&q=80" alt="Bracelet multi rangs NFC" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="product-img-placeholder" style="display:none">✨</div>
+        <div class="nfc-chip">NFC</div>
+        <div class="product-wish">♡</div>
+      </div>
+      <div class="product-info">
+        <p class="product-cat">Bracelets · Or & Ébène multi-rangs</p>
+        <p class="product-name">Ébène Doré — Bracelet Multi-rangs NFC</p>
+        <p class="product-nfc-label">📡 Stocke photos · vidéos · messages vocaux</p>
+        <div class="product-footer">
+          <span class="product-price">1 090 MAD</span>
+          <button class="btn-cart">Ajouter</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- NFC FEATURES -->
+<section class="nfc-features" id="nfc-features">
+  <div class="section-header reveal" style="margin-bottom:50px;">
+    <p class="section-eyebrow blue">Technologie embarquée</p>
+    <h2 class="section-title" style="color:var(--white)">Ce que votre bijou <em style="color:var(--gold)">peut faire</em></h2>
+    <div class="section-line" style="background:var(--nfc);"></div>
+  </div>
+  <div class="features-grid reveal">
+    <div class="feature-block">
+      <span class="feature-icon">📸</span>
+      <h3 class="feature-title">Photos & Albums souvenirs</h3>
+      <p class="feature-text">Stockez jusqu'à 60 Mo de photos dans votre espace personnel sécurisé. Créez un album souvenir accessible en un scan, partageable avec vos proches.</p>
+      <span class="feature-tag">Photos · Albums</span>
+    </div>
+    <div class="feature-block">
+      <span class="feature-icon">🎥</span>
+      <h3 class="feature-title">Vidéos mémorables</h3>
+      <p class="feature-text">Un fou rire, un "je t'aime", une naissance — encapsulez votre plus beau souvenir vidéo dans votre bijou. Revivez-le à l'infini d'un simple scan.</p>
+      <span class="feature-tag">Vidéos · Clips</span>
+    </div>
+    <div class="feature-block">
+      <span class="feature-icon">🎙</span>
+      <h3 class="feature-title">Messages vocaux</h3>
+      <p class="feature-text">La voix d'un être cher, une déclaration, un conte pour enfant — préservez une voix précieuse pour toujours. Aucune batterie, aucune connexion internet requise au scan.</p>
+      <span class="feature-tag">Audio · Voix</span>
+    </div>
+    <div class="feature-block">
+      <span class="feature-icon">🔄</span>
+      <h3 class="feature-title">Souvenir modifiable à vie</h3>
+      <p class="feature-text">Votre bijou évolue avec votre histoire. Modifiez le contenu quand vous le souhaitez depuis votre espace personnel — le bijou reste le même, le souvenir s'enrichit.</p>
+      <span class="feature-tag">Illimité · Évolutif</span>
+    </div>
+  </div>
+</section>
+
+<!-- ESPACE PERSO SECTION -->
+<section class="espace-section" id="espace-perso">
+  <div class="espace-layout">
+    <div class="espace-text reveal">
+      <p class="section-eyebrow">Espace personnel sécurisé</p>
+      <h2>Votre coffre-fort<br><em>numérique</em></h2>
+      <p>Chaque bijou Chasty Jewelry est relié à votre espace personnel — une interface intuitive où vous gérez vos souvenirs, modifiez vos contenus et suivez vos commandes.</p>
+      <ul class="espace-list">
+        <li><span class="ei">🔒</span> Espace sécurisé SSL — vos souvenirs sont privés et chiffrés</li>
+        <li><span class="ei">📁</span> 60 Mo de stockage inclus par bijou (photos, vidéos, audio)</li>
+        <li><span class="ei">✏️</span> Modifiez votre souvenir à tout moment, sans limite</li>
+        <li><span class="ei">📦</span> Suivez vos commandes et l'historique de vos bijoux</li>
+        <li><span class="ei">📡</span> Compatible tous smartphones avec NFC activé</li>
+        <li><span class="ei">📲</span> Aucune application à télécharger — 100% web</li>
+      </ul>
+      <button class="btn-primary" onclick="accederEspace()">Accéder à mon espace →</button>
+    </div>
+    <div class="espace-mockup reveal">
+      <div class="mockup-header">
+        <div class="mockup-dots"><span></span><span></span><span></span></div>
+        <div class="mockup-url">✦ chasty-jewelry.ma/mon-espace</div>
+      </div>
+      <div class="mockup-body">
+        <p class="mockup-title">Mes bijoux connectés (3)</p>
+        <div class="mockup-media-grid">
+          <div class="mockup-media-item">🪬<span style="position:absolute;bottom:4px;right:4px;background:var(--nfc);color:#fff;font-size:7px;padding:1px 4px;border-radius:1px;">NFC</span></div>
+          <div class="mockup-media-item">💍<span style="position:absolute;bottom:4px;right:4px;background:var(--nfc);color:#fff;font-size:7px;padding:1px 4px;border-radius:1px;">NFC</span></div>
+          <div class="mockup-media-item">📿<span style="position:absolute;bottom:4px;right:4px;background:var(--nfc);color:#fff;font-size:7px;padding:1px 4px;border-radius:1px;">NFC</span></div>
+        </div>
+        <div class="mockup-storage">
+          <p class="mockup-storage-label">📁 Stockage utilisé</p>
+          <div class="mockup-storage-bar"><div class="mockup-storage-fill"></div></div>
+          <p class="mockup-storage-text">13,2 Mo utilisés / 60 Mo disponibles</p>
+        </div>
+        <div class="mockup-btn" onclick="accederEspace()">+ Ajouter un souvenir</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TÉMOIGNAGES -->
+<section class="temoignages" id="temoignages">
+  <div class="section-header reveal">
+    <p class="section-eyebrow">Avis clients</p>
+    <h2 class="section-title">Ils ont <em>adoré</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="temoignages-grid">
+    <div class="temoignage-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="temoignage-text">"J'ai encapsulé la vidéo de naissance de mon fils dans le bracelet. Ma femme pleure à chaque scan. C'est magique, vraiment — je ne pensais pas qu'un bijou pouvait avoir autant de sens."</p>
+      <p class="temoignage-author">Karim B. — Casablanca</p>
+    </div>
+    <div class="temoignage-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="temoignage-text">"Le bijou est superbe, très belle qualité. Et la technologie NFC fonctionne à merveille ! J'ai mis un message vocal de ma grand-mère disparue — je peux maintenant entendre sa voix à tout moment."</p>
+      <p class="temoignage-author">Salma A. — Rabat</p>
+    </div>
+    <div class="temoignage-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="temoignage-text">"Offert à ma fille pour sa remise de diplôme avec une vidéo de tout son parcours. Elle ne le quitte plus. Un bijou élégant qui porte une vraie émotion — idée cadeau incomparable."</p>
+      <p class="temoignage-author">Fatima Z. — Marrakech</p>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="reveal">
+    <h3>Rejoignez le cercle Chasty</h3>
+    <p>Nouvelles collections NFC, offres exclusives et conseils personnalisation</p>
+    <div class="newsletter-form">
+      <input type="email" placeholder="Votre adresse email" id="nl-email"/>
+      <button type="button" onclick="inscrireNewsletter()">S'inscrire</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo" onclick="showPage('page-home')">Chasty <span>Jewelry</span></span>
+      <p>Bijoux connectés NFC — gardez vos souvenirs les plus précieux toujours près du cœur.</p>
+      <span class="nfc-badge-nav" style="margin-top:14px;display:inline-block;">Technologie NFC</span>
+    </div>
+    <div class="footer-col">
+      <h4>Collections</h4>
+      <ul>
+        <li><a onclick="navScroll('#nouveautes')">Bracelets NFC</a></li>
+        <li><a onclick="navScroll('#nouveautes')">Colliers NFC</a></li>
+        <li><a onclick="navScroll('#nouveautes')">Bagues NFC</a></li>
+        <li><a onclick="navScroll('#nouveautes')">Charms NFC</a></li>
+        <li><a onclick="navScroll('#nouveautes')">Coffrets cadeaux</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Mon espace</h4>
+      <ul>
+        <li><a onclick="accederEspace()">Mes bijoux connectés</a></li>
+        <li><a onclick="accederEspace()">Gérer mes souvenirs</a></li>
+        <li><a onclick="accederEspace()">Mes commandes</a></li>
+        <li><a onclick="navScroll('#comment-ca-marche')">Comment ça marche</a></li>
+        <li><a onclick="navScroll('#nfc-features')">Compatibilité NFC</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Informations</h4>
+      <ul>
+        <li><a onclick="showToast('Notre histoire — bientôt disponible')">Notre histoire</a></li>
+        <li><a onclick="showToast('Livraison partout au Maroc en 3–5 jours')">Livraison au Maroc</a></li>
+        <li><a onclick="showToast('Retours acceptés sous 14 jours')">Retours & échanges</a></li>
+        <li><a onclick="showToast('contact@chasty-jewelry.ma')">Contact</a></li>
+        <li><a onclick="showToast('FAQ — bientôt disponible')">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Chasty Jewelry · Tous droits réservés</span>
+    <span>Bijoux connectés NFC · Livraison Maroc</span>
+    <span>Mentions légales · CGV · Confidentialité</span>
+  </div>
+</footer>
+
+</div><!-- /page-home -->
+
+
+<!-- ══════════════════════════════════ PAGE AUTH ══════════════════════════════════ -->
+<div class="page" id="page-auth">
+
+<div class="topbar">📡 Bijoux connectés NFC · Livraison offerte dès 500 MAD · Paiement sécurisé</div>
+<nav>
+  <button class="nav-hamburger" id="hamburger-auth" onclick="toggleMobileMenu('mobile-menu-auth','hamburger-auth')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a onclick="showPage('page-home')">← Retour boutique</a></li>
+  </ul>
+  <span class="logo" onclick="showPage('page-home')">Chasty <span>Jewelry</span></span>
+  <div class="nav-icons">
+    <span class="nfc-badge-nav">NFC</span>
+    <a onclick="ouvrirPanier()">🛍<span class="cart-count" id="cart-count-auth">0</span></a>
+  </div>
+</nav>
+<div class="nav-mobile-menu" id="mobile-menu-auth">
+  <ul>
+    <li><a onclick="showPage('page-home');closeMobileMenus()">← Retour boutique</a></li>
+    <li><a onclick="ouvrirPanier();closeMobileMenus()">🛍 Panier</a></li>
+  </ul>
+</div>
+
+<div class="auth-page">
+  <div class="auth-container">
+    <div class="auth-box">
+      <div class="auth-tabs">
+        <div class="auth-tab active" id="tab-connexion-btn" onclick="switchAuthTab('connexion')">Connexion</div>
+        <div class="auth-tab" id="tab-inscription-btn" onclick="switchAuthTab('inscription')">Créer un compte</div>
+      </div>
+
+      <!-- CONNEXION -->
+      <div class="auth-panel active" id="panel-connexion">
+        <div class="auth-body">
+          <div class="auth-logo"><span class="logo">Chasty <span>Jewelry</span></span></div>
+          <h2 class="auth-title">Bon retour</h2>
+          <p class="auth-sub">Connectez-vous à votre espace personnel</p>
+          <div class="auth-error" id="err-connexion"></div>
+          <div class="auth-success" id="suc-connexion"></div>
+          <div class="auth-field">
+            <label>Adresse email</label>
+            <input type="email" id="co-email" placeholder="votre@email.com" onkeydown="if(event.key==='Enter')seConnecter()">
+          </div>
+          <div class="auth-field">
+            <label>Mot de passe</label>
+            <input type="password" id="co-mdp" placeholder="••••••••" onkeydown="if(event.key==='Enter')seConnecter()">
+          </div>
+          <button class="auth-btn" onclick="seConnecter()">Se connecter →</button>
+          <div class="auth-separator">ou continuer avec</div>
+          <div class="auth-social">
+            <button class="auth-social-btn google" onclick="connexionGoogle()">
+              <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#EA4335" d="M5.266 9.765A7.077 7.077 0 0 1 12 4.909c1.69 0 3.218.6 4.418 1.582L19.91 3C17.782 1.145 15.055 0 12 0 7.27 0 3.198 2.698 1.24 6.65l4.026 3.115Z"/><path fill="#34A853" d="M16.04 18.013c-1.09.703-2.474 1.078-4.04 1.078a7.077 7.077 0 0 1-6.723-4.823l-4.04 3.067A11.965 11.965 0 0 0 12 24c2.933 0 5.735-1.043 7.834-3l-3.793-2.987Z"/><path fill="#4A90E2" d="M19.834 21c2.195-2.048 3.62-5.096 3.62-9 0-.71-.109-1.473-.272-2.182H12v4.637h6.436c-.317 1.559-1.17 2.766-2.395 3.558L19.834 21Z"/><path fill="#FBBC05" d="M5.277 14.268A7.12 7.12 0 0 1 4.909 12c0-.782.125-1.533.357-2.235L1.24 6.65A11.934 11.934 0 0 0 0 12c0 1.92.445 3.73 1.237 5.335l4.04-3.067Z"/></svg>
+              Google
+            </button>
+            <button class="auth-social-btn facebook" onclick="connexionFacebook()">
+              <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#1877F2" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              Facebook
+            </button>
+          </div>
+          <p class="auth-link">Pas encore de compte ? <a onclick="switchAuthTab('inscription')">Créer un compte</a></p>
+          <p class="auth-link" style="margin-top:8px;"><a onclick="motDePasseOublie()">Mot de passe oublié ?</a></p>
+        </div>
+      </div>
+
+      <!-- INSCRIPTION -->
+      <div class="auth-panel" id="panel-inscription">
+        <div class="auth-body">
+          <div class="auth-logo"><span class="logo">Chasty <span>Jewelry</span></span></div>
+          <h2 class="auth-title">Rejoignez-nous</h2>
+          <p class="auth-sub">Créez votre espace personnel Chasty Jewelry</p>
+          <div class="auth-error" id="err-inscription"></div>
+          <div class="auth-success" id="suc-inscription"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="auth-field">
+              <label>Prénom</label>
+              <input type="text" id="in-prenom" placeholder="Amina">
+            </div>
+            <div class="auth-field">
+              <label>Nom</label>
+              <input type="text" id="in-nom" placeholder="Cherkaoui">
+            </div>
+          </div>
+          <div class="auth-field">
+            <label>Adresse email</label>
+            <input type="email" id="in-email" placeholder="votre@email.com">
+          </div>
+          <div class="auth-field">
+            <label>Mot de passe</label>
+            <input type="password" id="in-mdp" placeholder="Minimum 6 caractères" oninput="checkStrength(this.value)">
+            <div class="password-strength" id="pwd-strength"></div>
+          </div>
+          <div class="auth-field">
+            <label>Confirmer le mot de passe</label>
+            <input type="password" id="in-mdp2" placeholder="••••••••" onkeydown="if(event.key==='Enter')sInscrire()">
+          </div>
+          <button class="auth-btn" onclick="sInscrire()">Créer mon compte →</button>
+          <p class="auth-link" style="margin-top:16px;">Déjà un compte ? <a onclick="switchAuthTab('connexion')">Se connecter</a></p>
+          <p style="font-size:10px;color:var(--text-light);text-align:center;margin-top:12px;line-height:1.6;">En créant un compte, vous acceptez nos <a style="color:var(--gold-dark);">CGV</a> et notre <a style="color:var(--gold-dark);">politique de confidentialité</a>.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</div><!-- /page-auth -->
+
+
+<!-- ══════════════════════════════════ PAGE ESPACE PERSONNEL ══════════════════════════════════ -->
+<div class="page" id="page-espace">
+
+<div class="topbar">📡 Bijoux connectés NFC · Livraison offerte dès 500 MAD</div>
+
+<nav>
+  <button class="nav-hamburger" id="hamburger-espace" onclick="toggleMobileMenu('mobile-menu-espace','hamburger-espace')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a onclick="showPage('page-home')">← Retour boutique</a></li>
+  </ul>
+  <span class="logo" onclick="showPage('page-home')">Chasty <span>Jewelry</span></span>
+  <div class="nav-icons">
+    <span class="nfc-badge-nav">NFC</span>
+    <a onclick="accederEspace()" title="Mon espace" style="color:var(--gold)">👤</a>
+    <a title="Panier" onclick="ouvrirPanier()">🛍<span class="cart-count" id="cart-count-espace">0</span></a>
+  </div>
+</nav>
+<div class="nav-mobile-menu" id="mobile-menu-espace">
+  <ul>
+    <li><a onclick="showPage('page-home');closeMobileMenus()">← Retour boutique</a></li>
+    <li><a onclick="showTab('tab-bijoux',null);closeMobileMenus()">💍 Mes bijoux</a></li>
+    <li><a onclick="showTab('tab-souvenirs',null);closeMobileMenus()">🖼 Mes souvenirs</a></li>
+    <li><a onclick="showTab('tab-commandes',null);closeMobileMenus()">📦 Mes commandes</a></li>
+    <li><a onclick="seDeconnecter();closeMobileMenus()">🚪 Se déconnecter</a></li>
+  </ul>
+</div>
+
+<div class="espace-page">
+  <div class="espace-page-header">
+    <h1>Mon Espace Chasty</h1>
+    <p>Gérez vos bijoux connectés et vos souvenirs numériques</p>
+  </div>
+
+  <div class="espace-dashboard">
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sidebar-avatar">💎</div>
+      <p class="sidebar-name" id="dash-nom">Amina Cherkaoui</p>
+      <p class="sidebar-email" id="dash-email">amina@email.ma</p>
+      <ul class="sidebar-menu">
+        <li><a class="active" onclick="showTab('tab-bijoux',this)"><span class="mi">💍</span> Mes bijoux</a></li>
+        <li><a onclick="showTab('tab-souvenirs',this)"><span class="mi">🖼</span> Mes souvenirs</a></li>
+        <li><a onclick="showTab('tab-commandes',this)"><span class="mi">📦</span> Mes commandes</a></li>
+        <li><a onclick="showTab('tab-compte',this)"><span class="mi">⚙️</span> Mon compte</a></li>
+      </ul>
+      <div class="sidebar-logout">
+        <a onclick="seDeconnecter()"><span class="mi">🚪</span> Se déconnecter</a>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="dashboard-main">
+
+      <!-- STATS -->
+      <div class="dash-card">
+        <div class="stat-row">
+          <div class="stat-box"><p class="stat-num">3</p><p class="stat-label">Bijoux connectés</p></div>
+          <div class="stat-box"><p class="stat-num">14</p><p class="stat-label">Souvenirs stockés</p></div>
+          <div class="stat-box"><p class="stat-num" style="color:var(--nfc)">22 Mo</p><p class="stat-label">Stockage utilisé</p></div>
+        </div>
+        <div class="storage-bar-full">
+          <div class="storage-bar-fill"></div>
+        </div>
+        <p style="font-size:11px;color:var(--text-light);">22 Mo utilisés sur 180 Mo disponibles (3 bijoux × 60 Mo)</p>
+      </div>
+
+      <!-- TAB BIJOUX -->
+      <div class="dash-card" id="tab-bijoux">
+        <p class="dash-card-title">Mes bijoux connectés</p>
+        <p class="dash-card-sub">Scannez un bijou ou gérez son souvenir depuis ici</p>
+        <div class="bijoux-grid-dash">
+          <div class="bijou-item">
+            <div class="bijou-item-img">🪬<span class="bijou-item-nfc">NFC</span></div>
+            <div class="bijou-item-info">
+              <p class="bijou-item-name">Bracelet Éternité Or</p>
+              <p class="bijou-item-status">📸 1 photo · 1 vidéo</p>
+              <button class="bijou-item-btn" onclick="showTab('tab-souvenirs', document.querySelector('.sidebar-menu li:nth-child(2) a'))">Gérer le souvenir</button>
+            </div>
+          </div>
+          <div class="bijou-item">
+            <div class="bijou-item-img">💍<span class="bijou-item-nfc">NFC</span></div>
+            <div class="bijou-item-info">
+              <p class="bijou-item-name">Bague BOHO Résine</p>
+              <p class="bijou-item-status">🎙 1 message vocal</p>
+              <button class="bijou-item-btn" onclick="showTab('tab-souvenirs', document.querySelector('.sidebar-menu li:nth-child(2) a'))">Gérer le souvenir</button>
+            </div>
+          </div>
+          <div class="bijou-item">
+            <div class="bijou-item-img">📿<span class="bijou-item-nfc">NFC</span></div>
+            <div class="bijou-item-info">
+              <p class="bijou-item-name">Collier Lune Pendentif</p>
+              <p class="bijou-item-status">📸 3 photos · 1 vidéo</p>
+              <button class="bijou-item-btn" onclick="showTab('tab-souvenirs', document.querySelector('.sidebar-menu li:nth-child(2) a'))">Gérer le souvenir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB SOUVENIRS -->
+      <div class="dash-card" id="tab-souvenirs" style="display:none">
+        <p class="dash-card-title">Envoyer mes souvenirs</p>
+        <p class="dash-card-sub">Remplissez le formulaire — Chasty Jewelry reçoit tout instantanément</p>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px;">
+          <div style="text-align:center;padding:16px;background:var(--cream);border-radius:6px;">
+            <div style="font-size:26px;margin-bottom:8px;">📝</div>
+            <p style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--nfc);margin-bottom:4px;">Étape 1</p>
+            <p style="font-size:12px;color:var(--charcoal);">Remplissez le formulaire</p>
+          </div>
+          <div style="text-align:center;padding:16px;background:var(--cream);border-radius:6px;">
+            <div style="font-size:26px;margin-bottom:8px;">📤</div>
+            <p style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--nfc);margin-bottom:4px;">Étape 2</p>
+            <p style="font-size:12px;color:var(--charcoal);">Envoyez vos fichiers</p>
+          </div>
+          <div style="text-align:center;padding:16px;background:var(--cream);border-radius:6px;">
+            <div style="font-size:26px;margin-bottom:8px;">💎</div>
+            <p style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--nfc);margin-bottom:4px;">Étape 3</p>
+            <p style="font-size:12px;color:var(--charcoal);">On configure votre bijou</p>
+          </div>
+        </div>
+
+        <div id="form-souvenir">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+            <div>
+              <label style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-light);display:block;margin-bottom:6px;">Votre prénom *</label>
+              <input type="text" id="sv-prenom" placeholder="Ex : Amina" style="width:100%;padding:11px 14px;border:1px solid var(--border);font-family:'Raleway',sans-serif;font-size:13px;outline:none;background:var(--cream);">
+            </div>
+            <div>
+              <label style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-light);display:block;margin-bottom:6px;">Votre email *</label>
+              <input type="email" id="sv-email" placeholder="votre@email.com" style="width:100%;padding:11px 14px;border:1px solid var(--border);font-family:'Raleway',sans-serif;font-size:13px;outline:none;background:var(--cream);">
+            </div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <label style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-light);display:block;margin-bottom:6px;">Numéro de commande *</label>
+            <input type="text" id="sv-commande" placeholder="Ex : CJ-00142" style="width:100%;padding:11px 14px;border:1px solid var(--border);font-family:'Raleway',sans-serif;font-size:13px;outline:none;background:var(--cream);">
+          </div>
+          <div style="margin-bottom:14px;">
+            <label style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-light);display:block;margin-bottom:6px;">Bijou concerné *</label>
+            <select id="sv-bijou" style="width:100%;padding:11px 14px;border:1px solid var(--border);font-family:'Raleway',sans-serif;font-size:13px;outline:none;background:var(--cream);color:var(--charcoal);">
+              <option value="">— Choisissez votre bijou —</option>
+              <option>Bracelet Éternité Or</option>
+              <option>Collier Lune Pendentif NFC</option>
+              <option>Bague BOHO Résine NFC</option>
+              <option>Duo Together — Bracelet Couple</option>
+              <option>Woodlove — Bracelet Bois NFC</option>
+              <option>Bracelet Ébène Multi-rangs NFC</option>
+            </select>
+          </div>
+          <div style="margin-bottom:14px;">
+            <label style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-light);display:block;margin-bottom:6px;">Type de souvenir *</label>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;" id="sv-type-btns">
+              <label style="cursor:pointer;"><input type="radio" name="sv-type" value="📸 Photo" style="display:none"> <span class="stype-sel">📸 Photo</span></label>
+              <label style="cursor:pointer;"><input type="radio" name="sv-type" value="🎥 Vidéo" style="display:none"> <span class="stype-sel">🎥 Vidéo</span></label>
+              <label style="cursor:pointer;"><input type="radio" name="sv-type" value="🎙 Message vocal" style="display:none"> <span class="stype-sel">🎙 Message vocal</span></label>
+              <label style="cursor:pointer;"><input type="radio" name="sv-type" value="✉️ Texte / Dédicace" style="display:none"> <span class="stype-sel">✉️ Texte / Dédicace</span></label>
+            </div>
+          </div>
+
+          <div id="zone-fichier" style="margin-bottom:14px;display:none;">
+            <label style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-light);display:block;margin-bottom:6px;">Votre fichier (photo / vidéo / audio)</label>
+            <div id="drop-zone" style="border:2px dashed rgba(201,169,110,0.4);border-radius:6px;padding:32px;text-align:center;cursor:pointer;transition:border-color .3s;background:var(--cream);" onclick="document.getElementById('sv-fichier').click()" ondragover="event.preventDefault();this.style.borderColor='var(--gold)'" ondragleave="this.style.borderColor='rgba(201,169,110,0.4)'" ondrop="handleDrop(event)">
+              <div style="font-size:36px;margin-bottom:10px;">☁️</div>
+              <p style="font-size:13px;color:var(--charcoal);margin-bottom:4px;" id="drop-label">Glissez-déposez ou cliquez pour sélectionner</p>
+              <p style="font-size:11px;color:var(--text-light);">JPG, PNG, MP4, MOV, MP3, WAV — max 25 Mo</p>
+            </div>
+            <input type="file" id="sv-fichier" accept="image/*,video/*,audio/*" style="display:none" onchange="handleFileSelect(this)">
+            <div id="file-preview" style="display:none;margin-top:12px;padding:12px;background:rgba(14,165,233,0.06);border:1px solid rgba(14,165,233,0.2);border-radius:6px;align-items:center;gap:12px;">
+              <span style="font-size:22px;" id="file-icon">📄</span>
+              <div style="flex:1;">
+                <p style="font-size:13px;color:var(--charcoal);" id="file-name">—</p>
+                <p style="font-size:11px;color:var(--text-light);" id="file-size">—</p>
+              </div>
+              <span style="color:var(--nfc);font-size:16px;">✓</span>
+            </div>
+          </div>
+
+          <div id="zone-texte" style="margin-bottom:14px;display:none;">
+            <label style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-light);display:block;margin-bottom:6px;">Votre message / dédicace</label>
+            <textarea id="sv-texte" rows="4" placeholder="Écrivez votre message ici..." style="width:100%;padding:11px 14px;border:1px solid var(--border);font-family:'Raleway',sans-serif;font-size:13px;outline:none;background:var(--cream);resize:vertical;"></textarea>
+          </div>
+
+          <div style="margin-bottom:20px;">
+            <label style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-light);display:block;margin-bottom:6px;">Note pour l'équipe Chasty (optionnel)</label>
+            <textarea id="sv-note" rows="2" placeholder="Ex : c'est pour un anniversaire, mettre la vidéo en boucle..." style="width:100%;padding:11px 14px;border:1px solid var(--border);font-family:'Raleway',sans-serif;font-size:13px;outline:none;background:var(--cream);resize:vertical;"></textarea>
+          </div>
+
+          <button id="btn-envoyer" onclick="envoyerSouvenir()" style="width:100%;padding:16px;background:var(--charcoal);color:var(--gold-light);border:none;font-family:'Raleway',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:all .3s;">
+            📤 Envoyer mon souvenir à Chasty Jewelry
+          </button>
+          <p style="font-size:11px;color:var(--text-light);text-align:center;margin-top:10px;">🔒 Vos fichiers sont transmis de manière sécurisée</p>
+        </div>
+
+        <div id="form-confirmation" style="display:none;text-align:center;padding:48px 24px;">
+          <div style="font-size:56px;margin-bottom:20px;">💎</div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--charcoal);margin-bottom:12px;">Souvenir reçu !</h3>
+          <p style="font-size:13px;color:var(--text-light);line-height:1.9;max-width:400px;margin:0 auto 24px;">Notre équipe a bien reçu votre souvenir. Nous allons configurer votre bijou connecté NFC sous <strong>24h</strong> et vous enverrons une confirmation par email.</p>
+          <div style="background:rgba(14,165,233,0.06);border:1px solid rgba(14,165,233,0.2);border-radius:6px;padding:16px 20px;display:inline-block;margin-bottom:24px;">
+            <p style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--nfc);margin-bottom:4px;">Référence de votre envoi</p>
+            <p style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--charcoal);" id="ref-envoi">—</p>
+          </div>
+          <br>
+          <button onclick="resetForm()" style="background:var(--charcoal);color:var(--gold-light);border:none;padding:12px 28px;font-family:'Raleway',sans-serif;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;">Envoyer un autre souvenir</button>
+        </div>
+      </div>
+
+      <!-- TAB COMMANDES -->
+      <div class="dash-card" id="tab-commandes" style="display:none">
+        <p class="dash-card-title">Mes commandes</p>
+        <p class="dash-card-sub">Historique et suivi de vos achats Chasty Jewelry</p>
+        <div class="commande-row">
+          <div><p style="font-size:13px;color:var(--charcoal);margin-bottom:3px;">Bracelet Éternité Or + Collier Lune</p><p style="font-size:11px;color:var(--text-light);">Commande #CJ-00142 · 15 jan. 2025</p></div>
+          <div style="text-align:right;"><p style="font-size:14px;font-family:'Cormorant Garamond',serif;color:var(--gold-dark);margin-bottom:6px;">1 740 MAD</p><span class="commande-status status-livre">✓ Livré</span></div>
+        </div>
+        <div class="commande-row">
+          <div><p style="font-size:13px;color:var(--charcoal);margin-bottom:3px;">Bague BOHO Résine NFC</p><p style="font-size:11px;color:var(--text-light);">Commande #CJ-00198 · 4 mai 2025</p></div>
+          <div style="text-align:right;"><p style="font-size:14px;font-family:'Cormorant Garamond',serif;color:var(--gold-dark);margin-bottom:6px;">690 MAD</p><span class="commande-status status-transit">🚚 En transit</span></div>
+        </div>
+      </div>
+
+      <!-- TAB COMPTE -->
+      <div class="dash-card" id="tab-compte" style="display:none">
+        <p class="dash-card-title">Mon compte</p>
+        <p class="dash-card-sub">Informations personnelles et préférences</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div>
+            <label style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-light);display:block;margin-bottom:6px;">Prénom</label>
+            <input type="text" id="compte-prenom" value="Amina" style="width:100%;padding:10px 14px;border:1px solid var(--border);font-family:'Raleway',sans-serif;font-size:13px;outline:none;background:var(--cream);">
+          </div>
+          <div>
+            <label style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-light);display:block;margin-bottom:6px;">Nom</label>
+            <input type="text" id="compte-nom" value="Cherkaoui" style="width:100%;padding:10px 14px;border:1px solid var(--border);font-family:'Raleway',sans-serif;font-size:13px;outline:none;background:var(--cream);">
+          </div>
+          <div style="grid-column:1/-1;">
+            <label style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-light);display:block;margin-bottom:6px;">Email</label>
+            <input type="email" id="compte-email" value="amina@email.ma" style="width:100%;padding:10px 14px;border:1px solid var(--border);font-family:'Raleway',sans-serif;font-size:13px;outline:none;background:var(--cream);">
+          </div>
+          <div style="grid-column:1/-1;">
+            <label style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-light);display:block;margin-bottom:6px;">Adresse de livraison</label>
+            <input type="text" value="15 Rue Al Houriya, Casablanca" style="width:100%;padding:10px 14px;border:1px solid var(--border);font-family:'Raleway',sans-serif;font-size:13px;outline:none;background:var(--cream);">
+          </div>
+        </div>
+        <button class="btn-primary" style="margin-top:22px;" onclick="sauvegarderCompte()">Enregistrer les modifications</button>
+      </div>
+
+    </div><!-- /dashboard-main -->
+  </div><!-- /espace-dashboard -->
+</div><!-- /espace-page -->
+
+</div><!-- /page-espace -->
+
+
+<script>
+// ─── CONFIG ─────────────────────────────────
+const CHASTY_EMAIL = 'votre@email.com';
+
+// ─── ÉTAT GLOBAL ─────────────────────────────
+let currentUser = null; // { prenom, nom, email }
+let panier = []; // [{id, name, price, icon, qty}]
+
+// Simuler une base de comptes (localStorage)
+function getComptes(){
+  try{ return JSON.parse(localStorage.getItem('chasty_comptes')||'{}'); }catch(e){ return {}; }
+}
+function saveComptes(c){ localStorage.setItem('chasty_comptes', JSON.stringify(c)); }
+function getCurrentUser(){
+  try{ return JSON.parse(sessionStorage.getItem('chasty_user')||'null'); }catch(e){ return null; }
+}
+function setCurrentUser(u){ 
+  sessionStorage.setItem('chasty_user', JSON.stringify(u)); 
+  currentUser = u;
+  updateNavUser();
+}
+function clearCurrentUser(){ 
+  sessionStorage.removeItem('chasty_user'); 
+  currentUser = null;
+  updateNavUser();
+}
+
+function updateNavUser(){
+  const u = getCurrentUser();
+  const icon = document.getElementById('nav-user-icon');
+  if(icon) icon.title = u ? `Mon espace (${u.prenom})` : 'Mon espace';
+}
+
+// ─── NAVIGATION ──────────────────────────────
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  updateCartBadges();
+}
+
+function navScroll(sel){
+  const page = document.getElementById('page-home');
+  if(!page.classList.contains('active')){
+    showPage('page-home');
+    setTimeout(()=>{
+      const el=document.querySelector(sel);
+      if(el)el.scrollIntoView({behavior:'smooth'});
+    },100);
+  } else {
+    const el=document.querySelector(sel);
+    if(el)el.scrollIntoView({behavior:'smooth'});
+  }
+}
+
+function accederEspace(){
+  const u = getCurrentUser();
+  if(u){
+    // Pré-remplir les infos
+    const dashNom = document.getElementById('dash-nom');
+    const dashEmail = document.getElementById('dash-email');
+    if(dashNom) dashNom.textContent = u.prenom + ' ' + u.nom;
+    if(dashEmail) dashEmail.textContent = u.email;
+    // Pré-remplir formulaires
+    const sp = document.getElementById('sv-prenom');
+    const se = document.getElementById('sv-email');
+    if(sp) sp.value = u.prenom;
+    if(se) se.value = u.email;
+    showPage('page-espace');
+  } else {
+    showPage('page-auth');
+  }
+}
+
+function seDeconnecter(){
+  clearCurrentUser();
+  showToast('Vous êtes déconnecté(e)');
+  showPage('page-home');
+}
+
+// ─── AUTH ────────────────────────────────────
+function switchAuthTab(tab){
+  document.getElementById('tab-connexion-btn').classList.toggle('active', tab==='connexion');
+  document.getElementById('tab-inscription-btn').classList.toggle('active', tab==='inscription');
+  document.getElementById('panel-connexion').classList.toggle('active', tab==='connexion');
+  document.getElementById('panel-inscription').classList.toggle('active', tab==='inscription');
+}
+
+function showAuthMsg(id, msg, type){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.textContent = msg;
+  el.style.display = msg ? 'block' : 'none';
+}
+
+function seConnecter(){
+  const email = document.getElementById('co-email').value.trim();
+  const mdp   = document.getElementById('co-mdp').value;
+  showAuthMsg('err-connexion','');
+  showAuthMsg('suc-connexion','');
+
+  if(!email||!mdp){ showAuthMsg('err-connexion','⚠️ Veuillez remplir tous les champs.'); return; }
+
+  const comptes = getComptes();
+
+  // Compte démo toujours disponible
+  if(email==='demo@chasty.ma' && mdp==='chasty2025'){
+    const u={prenom:'Amina',nom:'Cherkaoui',email:'demo@chasty.ma'};
+    setCurrentUser(u);
+    showAuthMsg('suc-connexion','✓ Connexion réussie ! Redirection...');
+    setTimeout(()=>accederEspace(), 900);
+    return;
+  }
+
+  if(comptes[email] && comptes[email].mdp===btoa(mdp)){
+    const u = comptes[email];
+    setCurrentUser({prenom:u.prenom, nom:u.nom, email});
+    showAuthMsg('suc-connexion','✓ Connexion réussie ! Redirection...');
+    setTimeout(()=>accederEspace(), 900);
+  } else {
+    showAuthMsg('err-connexion','❌ Email ou mot de passe incorrect.');
+    document.getElementById('co-mdp').value='';
+  }
+}
+
+function sInscrire(){
+  const prenom = document.getElementById('in-prenom').value.trim();
+  const nom    = document.getElementById('in-nom').value.trim();
+  const email  = document.getElementById('in-email').value.trim();
+  const mdp    = document.getElementById('in-mdp').value;
+  const mdp2   = document.getElementById('in-mdp2').value;
+  showAuthMsg('err-inscription','');
+
+  if(!prenom||!nom||!email||!mdp||!mdp2){ showAuthMsg('err-inscription','⚠️ Veuillez remplir tous les champs.'); return; }
+  if(!/\S+@\S+\.\S+/.test(email)){ showAuthMsg('err-inscription','⚠️ Adresse email invalide.'); return; }
+  if(mdp.length<6){ showAuthMsg('err-inscription','⚠️ Le mot de passe doit contenir au moins 6 caractères.'); return; }
+  if(mdp!==mdp2){ showAuthMsg('err-inscription','⚠️ Les mots de passe ne correspondent pas.'); return; }
+
+  const comptes = getComptes();
+  if(comptes[email]){ showAuthMsg('err-inscription','⚠️ Un compte existe déjà avec cet email.'); return; }
+
+  comptes[email] = { prenom, nom, mdp: btoa(mdp) };
+  saveComptes(comptes);
+
+  const u = {prenom, nom, email};
+  setCurrentUser(u);
+  showAuthMsg('err-inscription','');
+  showToast(`Bienvenue ${prenom} ! Votre compte est créé ✓`);
+  setTimeout(()=>accederEspace(), 800);
+}
+
+// ─── FIREBASE CONFIG ─────────────────────────
+// ⚠️  Remplacez ces valeurs par celles de VOTRE projet Firebase
+// → console.firebase.google.com > Paramètres > Vos applications Web
+const FIREBASE_CONFIG = {
+  apiKey:            "VOTRE_API_KEY",
+  authDomain:        "VOTRE_PROJECT.firebaseapp.com",
+  projectId:         "VOTRE_PROJECT_ID",
+  storageBucket:     "VOTRE_PROJECT.appspot.com",
+  messagingSenderId: "VOTRE_SENDER_ID",
+  appId:             "VOTRE_APP_ID"
+};
+
+let firebaseReady = false;
+let firebaseAuth  = null;
+
+function initFirebase(){
+  try{
+    if(typeof firebase === 'undefined'){
+      console.info('Firebase SDK pas encore chargé.');
+      return;
+    }
+    if(FIREBASE_CONFIG.apiKey === 'VOTRE_API_KEY'){
+      console.info('Firebase non configuré — connexion sociale en mode démo.');
+      return;
+    }
+    if(!firebase.apps.length){
+      firebase.initializeApp(FIREBASE_CONFIG);
+    }
+    firebaseAuth = firebase.auth();
+    firebaseReady = true;
+    console.info('✓ Firebase Auth prêt.');
+  } catch(e){ console.warn('Firebase init error:', e); }
+}
+
+function connexionGoogle(){
+  if(!firebaseReady){ afficherInfoSociale('Google'); return; }
+  const provider = new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({ prompt:'select_account' });
+  firebaseAuth.signInWithPopup(provider)
+    .then(result => connecterViaSocial(result))
+    .catch(e => afficherErreurSociale(e, 'Google'));
+}
+
+function connexionFacebook(){
+  if(!firebaseReady){ afficherInfoSociale('Facebook'); return; }
+  const provider = new firebase.auth.FacebookAuthProvider();
+  firebaseAuth.signInWithPopup(provider)
+    .then(result => connecterViaSocial(result))
+    .catch(e => afficherErreurSociale(e, 'Facebook'));
+}
+
+function connecterViaSocial(result){
+  const user = result.user;
+  const displayName = user.displayName || '';
+  const parts = displayName.trim().split(' ');
+  const prenom = parts[0] || 'Client';
+  const nom    = parts.slice(1).join(' ') || 'Chasty';
+  const email  = user.email || user.uid + '@social.chasty';
+  const u = {prenom, nom, email, avatar: user.photoURL};
+  setCurrentUser(u);
+  showToast(`✓ Bienvenue ${prenom} !`);
+  setTimeout(()=> accederEspace(), 700);
+}
+
+function afficherErreurSociale(e, reseau){
+  const msgs = {
+    'auth/popup-closed-by-user':  'Fenêtre fermée — réessayez.',
+    'auth/popup-blocked':         'Popup bloquée — autorisez les popups pour ce site.',
+    'auth/account-exists-with-different-credential': 'Un compte existe déjà avec cet email.',
+    'auth/cancelled-popup-request': 'Connexion annulée.',
+  };
+  const msg = msgs[e.code] || `Erreur ${reseau} : ${e.message}`;
+  showAuthMsg('err-connexion', '❌ ' + msg);
+  document.getElementById('err-connexion').style.display = 'block';
+}
+
+function afficherInfoSociale(reseau){
+  // Firebase non configuré → message d'instructions
+  const msg = document.getElementById('err-connexion');
+  msg.style.background = 'rgba(14,165,233,0.06)';
+  msg.style.borderColor = 'rgba(14,165,233,0.3)';
+  msg.style.color = '#0369a1';
+  msg.textContent = `ℹ️ Connexion ${reseau} : configurez Firebase dans le code (remplacez VOTRE_API_KEY).`;
+  msg.style.display = 'block';
+  setTimeout(()=>{ msg.style.display='none'; msg.style.cssText=''; }, 5000);
+}
+
+// ─── MOBILE MENU ─────────────────────────────
+function toggleMobileMenu(menuId, btnId){
+  const menu = document.getElementById(menuId);
+  const btn  = document.getElementById(btnId);
+  const isOpen = menu.classList.contains('open');
+  closeMobileMenus();
+  if(!isOpen){
+    menu.classList.add('open');
+    btn.classList.add('open');
+  }
+}
+function closeMobileMenus(){
+  document.querySelectorAll('.nav-mobile-menu').forEach(m=>m.classList.remove('open'));
+  document.querySelectorAll('.nav-hamburger').forEach(b=>b.classList.remove('open'));
+}
+// Fermer menu au clic extérieur
+document.addEventListener('click', e=>{
+  if(!e.target.closest('nav') && !e.target.closest('.nav-mobile-menu'))
+    closeMobileMenus();
+});
+
+function motDePasseOublie(){
+  showToast('Un email de réinitialisation a été envoyé (démo)');
+}
+
+function checkStrength(val){
+  const bar = document.getElementById('pwd-strength');
+  if(!val){ bar.className='password-strength'; return; }
+  if(val.length<6) bar.className='password-strength strength-weak';
+  else if(val.length<10) bar.className='password-strength strength-medium';
+  else bar.className='password-strength strength-strong';
+}
+
+// ─── PANIER ──────────────────────────────────
+function ajouterAuPanier(name, price, icon){
+  const existing = panier.find(i=>i.name===name);
+  if(existing){ existing.qty++; }
+  else { panier.push({id:Date.now(), name, price:parseInt(price), icon, qty:1}); }
+  updateCartBadges();
+  renderPanier();
+  showToast(`${icon} ${name.split('—')[0].trim()} ajouté au panier`);
+}
+
+function updateCartBadges(){
+  const total = panier.reduce((s,i)=>s+i.qty,0);
+  document.querySelectorAll('.cart-count').forEach(el=>{
+    el.textContent=total;
+    el.classList.toggle('visible', total>0);
+  });
+}
+
+function renderPanier(){
+  const list = document.getElementById('cart-items-list');
+  const footer = document.getElementById('cart-footer');
+  if(!list) return;
+  if(panier.length===0){
+    list.innerHTML='<div class="cart-empty"><div class="cart-empty-icon">🛍</div><p>Votre panier est vide</p></div>';
+    footer.style.display='none';
+    return;
+  }
+  footer.style.display='block';
+  list.innerHTML = panier.map(item=>`
+    <div class="cart-item">
+      <div class="cart-item-img">${item.icon}</div>
+      <div class="cart-item-info">
+        <p class="cart-item-name">${item.name}</p>
+        <p class="cart-item-price">${(item.price*item.qty).toLocaleString('fr-FR')} MAD</p>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changerQty(${item.id},-1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changerQty(${item.id},1)">+</button>
+          <button class="cart-remove" onclick="supprimerDuPanier(${item.id})">✕</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  const totalMAD = panier.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById('cart-total').textContent = totalMAD.toLocaleString('fr-FR') + ' MAD';
+}
+
+function changerQty(id, delta){
+  const item = panier.find(i=>i.id===id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty<=0) panier = panier.filter(i=>i.id!==id);
+  updateCartBadges();
+  renderPanier();
+}
+
+function supprimerDuPanier(id){
+  panier = panier.filter(i=>i.id!==id);
+  updateCartBadges();
+  renderPanier();
+}
+
+function ouvrirPanier(){
+  renderPanier();
+  document.getElementById('cart-overlay').classList.add('visible');
+  document.getElementById('cart-drawer').classList.add('open');
+}
+
+function fermerPanier(){
+  document.getElementById('cart-overlay').classList.remove('visible');
+  document.getElementById('cart-drawer').classList.remove('open');
+}
+
+function commander(){
+  fermerPanier();
+  showToast('🛍 Commande en cours — paiement sécurisé bientôt disponible');
+}
+
+// ─── TABS DASHBOARD ──────────────────────────
+function showTab(tabId, linkEl){
+  ['tab-bijoux','tab-souvenirs','tab-commandes','tab-compte'].forEach(t=>{
+    const el=document.getElementById(t);
+    if(el)el.style.display=t===tabId?'block':'none';
+  });
+  if(linkEl){
+    document.querySelectorAll('.sidebar-menu a').forEach(a=>a.classList.remove('active'));
+    linkEl.classList.add('active');
+  }
+}
+
+// ─── TYPE SOUVENIR ────────────────────────────
+document.addEventListener('change', function(e){
+  if(e.target.name==='sv-type'){
+    const val = e.target.value;
+    const isTexte = val.includes('Texte');
+    document.getElementById('zone-fichier').style.display = isTexte ? 'none' : 'block';
+    document.getElementById('zone-texte').style.display  = isTexte ? 'block' : 'none';
+  }
+});
+
+// ─── FICHIER ─────────────────────────────────
+let selectedFile = null;
+function handleFileSelect(input){ if(input.files&&input.files[0]) afficherFichier(input.files[0]); }
+function handleDrop(e){
+  e.preventDefault();
+  document.getElementById('drop-zone').style.borderColor='rgba(201,169,110,0.4)';
+  const f=e.dataTransfer.files[0];
+  if(f) afficherFichier(f);
+}
+function afficherFichier(f){
+  selectedFile=f;
+  const icons={image:'📸',video:'🎥',audio:'🎙'};
+  const type=Object.keys(icons).find(k=>f.type.startsWith(k))||'📄';
+  document.getElementById('file-icon').textContent=icons[type]||'📄';
+  document.getElementById('file-name').textContent=f.name;
+  document.getElementById('file-size').textContent=(f.size/1024/1024).toFixed(2)+' Mo';
+  const prev=document.getElementById('file-preview');
+  prev.style.display='flex';
+  document.getElementById('drop-label').textContent='✓ Fichier sélectionné — cliquez pour changer';
+}
+
+// ─── ENVOI SOUVENIR ───────────────────────────
+function envoyerSouvenir(){
+  const prenom   = document.getElementById('sv-prenom').value.trim();
+  const email    = document.getElementById('sv-email').value.trim();
+  const commande = document.getElementById('sv-commande').value.trim();
+  const bijou    = document.getElementById('sv-bijou').value;
+  const typeEl   = document.querySelector('input[name="sv-type"]:checked');
+  const note     = document.getElementById('sv-note').value.trim();
+  if(!prenom||!email||!commande||!bijou||!typeEl){ secoueBouton(); afficherErreur('⚠️ Veuillez remplir tous les champs obligatoires (*)'); return; }
+  const typeVal=typeEl.value;
+  const isTexte=typeVal.includes('Texte');
+  const texte=document.getElementById('sv-texte').value.trim();
+  if(isTexte&&!texte){ afficherErreur('⚠️ Veuillez écrire votre message / dédicace.'); return; }
+  if(!isTexte&&!selectedFile){ afficherErreur('⚠️ Veuillez sélectionner un fichier à envoyer.'); return; }
+  const ref='CJ-MEM-'+Date.now().toString(36).toUpperCase();
+  const corps=['══ NOUVEAU SOUVENIR CHASTY JEWELRY ══','','📋 RÉFÉRENCE    : '+ref,'👤 CLIENT       : '+prenom,'📧 EMAIL        : '+email,'🛍 COMMANDE     : '+commande,'💍 BIJOU        : '+bijou,'🎞 TYPE         : '+typeVal,'',isTexte?'✉️ MESSAGE :\n'+texte:'📁 FICHIER       : '+(selectedFile?selectedFile.name+' ('+(selectedFile.size/1024/1024).toFixed(2)+' Mo)':'—'),'',note?'📝 NOTE CLIENT   : '+note:'','','══ FIN ══'].filter(l=>l!==undefined).join('\n');
+  const btn=document.getElementById('btn-envoyer');
+  btn.disabled=true;
+  btn.innerHTML='<span class="spinner"></span> Envoi en cours...';
+  const wrap=document.createElement('div');
+  wrap.className='progress-bar-wrap';
+  wrap.style.display='block';
+  const fill=document.createElement('div');
+  fill.className='progress-bar-fill';
+  wrap.appendChild(fill);
+  btn.parentNode.insertBefore(wrap,btn.nextSibling);
+  let pct=0;
+  const prog=setInterval(()=>{pct=Math.min(pct+Math.random()*18,90);fill.style.width=pct+'%';},200);
+  setTimeout(()=>{
+    clearInterval(prog);fill.style.width='100%';
+    setTimeout(()=>{
+      const estLourd=selectedFile&&selectedFile.size>5*1024*1024;
+      if(estLourd){ afficherWeTransfer(prenom,ref,bijou,commande,corps); }
+      else { ouvrirMailto(prenom,ref,bijou,commande,corps); afficherConfirmation(ref); }
+    },400);
+  },2200);
+}
+
+function ouvrirMailto(prenom,ref,bijou,commande,corps){
+  const sujet=encodeURIComponent('[Chasty Jewelry] Souvenir NFC — '+ref+' — '+bijou);
+  const body=encodeURIComponent(corps);
+  window.location.href='mailto:'+CHASTY_EMAIL+'?subject='+sujet+'&body='+body;
+}
+
+function afficherWeTransfer(prenom,ref,bijou,commande,corps){
+  const btn=document.getElementById('btn-envoyer');
+  btn.style.display='none';
+  const box=document.createElement('div');
+  box.className='wetransfer-box';
+  box.style.display='block';
+  box.innerHTML=`<p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--nfc);margin-bottom:10px;">📦 Fichier volumineux détecté</p><p>Votre fichier dépasse 5 Mo. Pour nous l'envoyer facilement, cliquez sur le bouton ci-dessous pour ouvrir <strong>WeTransfer</strong> (gratuit, aucun compte requis).</p><p style="margin-bottom:14px;">Dans WeTransfer, envoyez à : <strong>${CHASTY_EMAIL}</strong><br>Référence : <strong>${ref}</strong></p><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;"><a href="https://wetransfer.com" target="_blank">📤 Envoyer via WeTransfer</a><button onclick="ouvrirMailto('${prenom}','${ref}','${bijou}','${commande}',decodeURIComponent('${encodeURIComponent(corps)}'));afficherConfirmation('${ref}')" style="background:transparent;border:1px solid var(--border);padding:10px 18px;font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;font-family:'Raleway',sans-serif;color:var(--text-mid);">✉️ Envoyer par email</button></div>`;
+  document.getElementById('form-souvenir').appendChild(box);
+  box.scrollIntoView({behavior:'smooth',block:'center'});
+  setTimeout(()=>afficherConfirmation(ref),3000);
+}
+
+function afficherConfirmation(ref){
+  document.getElementById('form-souvenir').style.display='none';
+  document.getElementById('form-confirmation').style.display='block';
+  document.getElementById('ref-envoi').textContent=ref;
+  document.getElementById('form-confirmation').scrollIntoView({behavior:'smooth'});
+}
+
+function resetForm(){
+  document.getElementById('form-souvenir').style.display='block';
+  document.getElementById('form-confirmation').style.display='none';
+  ['sv-prenom','sv-email','sv-commande','sv-note','sv-texte'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('sv-bijou').value='';
+  document.getElementById('zone-fichier').style.display='none';
+  document.getElementById('zone-texte').style.display='none';
+  document.getElementById('file-preview').style.display='none';
+  document.getElementById('drop-label').textContent='Glissez-déposez ou cliquez pour sélectionner';
+  document.querySelectorAll('input[name="sv-type"]').forEach(r=>r.checked=false);
+  selectedFile=null;
+  const btn=document.getElementById('btn-envoyer');
+  if(btn){btn.disabled=false;btn.style.display='block';btn.innerHTML='📤 Envoyer mon souvenir à Chasty Jewelry';}
+  document.querySelectorAll('.progress-bar-wrap,.wetransfer-box').forEach(el=>el.remove());
+}
+
+function afficherErreur(msg){
+  let el=document.getElementById('form-erreur');
+  if(!el){el=document.createElement('p');el.id='form-erreur';el.style.cssText='font-size:12px;color:#c0392b;background:rgba(192,57,43,0.06);border:1px solid rgba(192,57,43,0.2);padding:10px 14px;border-radius:4px;margin-bottom:12px;';document.getElementById('btn-envoyer').parentNode.insertBefore(el,document.getElementById('btn-envoyer'));}
+  el.textContent=msg;el.scrollIntoView({behavior:'smooth',block:'center'});
+  setTimeout(()=>el&&(el.textContent=''),4000);
+}
+
+function secoueBouton(){
+  const btn=document.getElementById('btn-envoyer');
+  btn.style.transform='translateX(-5px)';
+  setTimeout(()=>btn.style.transform='translateX(5px)',80);
+  setTimeout(()=>btn.style.transform='translateX(-3px)',160);
+  setTimeout(()=>btn.style.transform='',240);
+}
+
+// ─── NEWSLETTER ──────────────────────────────
+function inscrireNewsletter(){
+  const email=document.getElementById('nl-email').value.trim();
+  if(!email||!/\S+@\S+\.\S+/.test(email)){ showToast('⚠️ Veuillez entrer un email valide'); return; }
+  document.getElementById('nl-email').value='';
+  showToast('✓ Inscription confirmée — bienvenue dans le cercle Chasty !');
+}
+
+// ─── COMPTE ──────────────────────────────────
+function sauvegarderCompte(){
+  const prenom=document.getElementById('compte-prenom').value.trim();
+  const nom=document.getElementById('compte-nom').value.trim();
+  const email=document.getElementById('compte-email').value.trim();
+  const u=getCurrentUser();
+  if(u){setCurrentUser({...u,prenom,nom,email});}
+  document.getElementById('dash-nom').textContent=prenom+' '+nom;
+  document.getElementById('dash-email').textContent=email;
+  showToast('✓ Modifications enregistrées');
+}
+
+// ─── TOAST ───────────────────────────────────
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+// ─── SCROLL REVEAL ───────────────────────────
+const io=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*80);io.unobserve(e.target);}
+  });
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// ─── BOUTONS PANIER ──────────────────────────
+document.querySelectorAll('.btn-cart').forEach(btn=>{
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    const card=this.closest('.product-card');
+    const name=card.dataset.name;
+    const price=card.dataset.price;
+    const icon=card.dataset.icon;
+    ajouterAuPanier(name,price,icon);
+    const o=this.textContent;
+    this.textContent='✓ Ajouté';
+    this.style.background='#1A1A1A';
+    this.style.color='#C9A96E';
+    setTimeout(()=>{this.textContent=o;this.style.background='';this.style.color='';},2000);
+  });
+});
+
+// ─── FAVORIS ─────────────────────────────────
+document.querySelectorAll('.product-wish').forEach(btn=>{
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    this.textContent=this.textContent==='♡'?'♥':'♡';
+    this.style.color=this.textContent==='♥'?'#C0392B':'';
+    showToast(this.textContent==='♥'?'♥ Ajouté aux favoris':'♡ Retiré des favoris');
+  });
+});
+
+// ─── INIT ─────────────────────────────────────
+updateNavUser();
+updateCartBadges();
+// Firebase s'initialise après le chargement des scripts (voir bas de page)
+</script>
+
+<!-- Firebase SDK — chargés en dernier pour éviter les erreurs de référence -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" onload="onFirebaseAppLoaded()"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" onload="onFirebaseAuthLoaded()"></script>
+<script>
+let _fbAppLoaded  = false;
+let _fbAuthLoaded = false;
+
+function onFirebaseAppLoaded(){
+  _fbAppLoaded = true;
+  tryInitFirebase();
+}
+function onFirebaseAuthLoaded(){
+  _fbAuthLoaded = true;
+  tryInitFirebase();
+}
+function tryInitFirebase(){
+  if(!_fbAppLoaded || !_fbAuthLoaded) return; // attendre les deux
+  initFirebase();
+}
+</script>
+</body>
+</html>
